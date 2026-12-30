@@ -1,0 +1,29 @@
+《仓库夜班》第六步复验
+系统：Ubuntu 24.04.4 LTS
+处理器：Intel(R) Xeon(R) Platinum 8255C CPU @ 2.50GHz，共 2 核
+内存：3.6 GiB
+docker 版本：Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+第 1 步命令：docker build -f env/Dockerfile -t night-shift .
+第 1 步退出码：0
+取镜像编号命令：docker image inspect -f {{.Id}} night-shift
+取镜像编号退出码：0
+镜像编号：sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687
+查引擎版本命令：docker run --network none sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 godot --version
+查引擎版本退出码：0
+引擎版本：4.8.stable.official.6b1d9928d
+第 2 步命令：docker run --network none sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/check_layout.sh'
+第 2 步退出码：0
+第 3 步命令：docker run --network none -e TEST_TIMEOUT=120 sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/test.sh reference'
+第 3 步退出码：0
+第 4 步命令：docker run --network none -e TEST_TIMEOUT=120 sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/test.sh starter'
+第 4 步（starter）退出码：1
+第 4 步命令：docker run --network none -e TEST_TIMEOUT=120 sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/test.sh broken_a'
+第 4 步（broken_a）退出码：1
+第 4 步命令：docker run --network none -e TEST_TIMEOUT=120 sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/test.sh broken_b'
+第 4 步（broken_b）退出码：1
+第 5 步命令：docker run --network none sha256:cf4dc4d616896ac2ed9a14f49de2628482d1a01a78455d428d7f2b6771a72687 bash -c 'bash env/verify_playtest.sh .verify-out'
+第 5 步取产物命令：docker cp de41f2b85581d7ea1b9bfa83f07a188e351ade6877d6ea46e89e798b33669514:/work/.verify-out/. <这一趟临时目录的产物目录>
+第 5 步取产物退出码：0
+第 5 步退出码：0
+第 6 步：六步全部通过，准备把这一趟的结果换进 evidence/baseline
+第 6 步：十二件都换进 evidence/baseline 了

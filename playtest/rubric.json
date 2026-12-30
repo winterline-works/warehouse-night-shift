@@ -1,0 +1,86 @@
+[
+  {
+    "编号": "C01",
+    "问题": "暂停后能在图上看见路线吗？",
+    "判定条件": "`paused=true`，lead、medic、engineer 三人的 `queue_length` 都大于 0 且都含已排的移动路线。`a.png` 里地图、三名队员、八名敌人（实影和灰影对应 `seen_by_squad`）以及三人各自颜色的三条已排路线都能看见",
+    "对应需求": ["R05", "R17", "R22"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log", "a.png"]
+  },
+  {
+    "编号": "C02",
+    "问题": "撤回只删最后一项吗？",
+    "判定条件": "同一人 `queue_length` 依次 1 至 5，第六次 `ok=false`、`reason=queue_full`，撤后前四项保持原序",
+    "对应需求": ["R05", "R18"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C03",
+    "问题": "跑步引起查看吗？",
+    "判定条件": "a 从巡逻转查看，`sound_point` 非空，`target` 为空，`shots_fired` 不增加",
+    "对应需求": ["R06", "R11", "R12", "R13"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C04",
+    "问题": "蹲行能安静通过吗？",
+    "判定条件": "同一走廊先蹲行，a 全程巡逻，`inspect_ticks=0`。再跑一次做 C03",
+    "对应需求": ["R07", "R11", "R13"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C05",
+    "问题": "只听声音时按时返回吗？",
+    "判定条件": "在空出的声源处分步留下快照，能看到 `inspect_ticks` 为 0 和 359（仍是查看），再推进一步转返回，之后回原岗转巡逻，全段零开火",
+    "对应需求": ["R06", "R20"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C06",
+    "问题": "总闸能被工兵一次拉断吗？",
+    "判定条件": "engineer 做完 120 步动作时 `breaker_pulled` 从 false 变 true，断闸后保持 true",
+    "对应需求": ["R04", "R14", "R19", "R21"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C07",
+    "问题": "手电能随队列切换吗？",
+    "判定条件": "`squad.lead.flashlight` 排入时不变，轮到时翻转，同一步开始下一条移动，另两人没有照明",
+    "对应需求": ["R02", "R14", "R21", "R22"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C08",
+    "问题": "完整追击和丢失过程可重放吗？",
+    "判定条件": "某敌人从巡逻或查看转追击，`target` 非空，`aim_ticks=1`，随后向目标移动且到 `anchor` 不超 6 格。失去目标当步转返回且 `lost_elapsed=0`，分步留下快照能看到 599 时仍是返回，没有新干扰时第 600 步 `pos=anchor` 且转巡逻",
+    "对应需求": ["R10", "R15", "R16", "R23"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C09",
+    "问题": "开锁后救人并跟随吗？",
+    "判定条件": "L 从 locked 变 open，P 从 `freed=false` 变 following，`rescuer` 是救人者，沿路跟随后到 X",
+    "对应需求": ["R01", "R04", "R19", "R24"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C10",
+    "问题": "医护确实扶起队友吗？",
+    "判定条件": "同一局医护连续扶人 180 步后 `revive_left` 减 1，目标从 `down=true` 变 false 且 `hp=100`",
+    "对应需求": ["R03"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log"]
+  },
+  {
+    "编号": "C11",
+    "问题": "第一局救人胜利吗？",
+    "判定条件": "`game_index=1`，P 在 `[11,14]` 且活着，队伍有人站着，`result=win`，`win.png` 显示胜利和剩余时间",
+    "对应需求": ["R01", "R08"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log", "win.png"]
+  },
+  {
+    "编号": "C12",
+    "问题": "重开能打出正门败局吗？",
+    "判定条件": "restart 后 `game_index=2` 且 `tick=0`。正门哨开火，三人倒地，P 活着，`result=lose`、`snapshot.reason=squad_down`，`lose.png` 显示失败",
+    "对应需求": ["R09", "R15"],
+    "证据": ["run.jsonl", "step5_playtest_replay.log", "lose.png"]
+  }
+]

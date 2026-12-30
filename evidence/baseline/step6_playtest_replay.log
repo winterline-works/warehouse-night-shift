@@ -1,0 +1,12 @@
+C01 第5行 a.png：paused=true 队列 1/1/1 有移动=true；队员影 882/901/941；敌人 8 名，看见 1 名；路线可见 67/67/33/33/75/75；路线看得见 是
+C02 lead 第2行起队列 1→5（第10行第六条 queue_full）；第11行撤回后剩 4 条且与前四条同序 是
+C03 第22行（第150步）lead 跑步挪了 3.00 格，a 由巡逻转查看：sound_point=[5.0, 5.00000000000001] target=<null>，shots_fired 停在 0 是
+C04 第21行之前蹲行了 3.00 格，a 全程巡逻、inspect_ticks=0；第22行（第150步）lead 在同一段走廊跑起来引来查看 是
+C05 第25行声源 [5,5] 空着时 a 站在上头 inspect_ticks=0，第26行 359，第27行（第681步）转返回，第28行回 [5,10] 转巡逻，全段 shots_fired=0 是
+C06 第41行（第1298步）breaker_pulled 由 false 变 true，从工兵真正动手的第1178步起算正好 120 步，之后一直为 true 是
+C07 第43行排入手电时 paused=true 且 lead.flashlight 仍是 true、队列 0→1；第46行（第1299步）轮到它翻成 false，同一步开始下一条移动（位置 [12.0, 9.0]→[12.0, 9.025]），医护和工兵 flashlight 都是 null 是
+C08 c 第52行转追击 target=lead aim_ticks=1；第53行自己挪近且离锚点 4.84 格；第55行转返回 lost_elapsed=0；第60行 599 仍返回；第61行（第2215步）回锚点 [15,14] 转巡逻 是
+C09 第76行 L 由 locked 变 open；第78行 P freed=true state=following rescuer=engineer；第81行 P 到 [11,14] 是
+C10 第67行（第2368步）医护扶 lead 满 180 步，第68行（第2548步）down=false hp=100，revive_left 2→1 是
+C11 第81行 game_index=1 result=win P 在 [11,14]（位置 [11.0, 14.475]）且活着，队伍有人站着；第82行 win.png 快照 result=win；win.png 绿底 88% 红底 0% 绿条 100% 红条 0% 白字 2030 像素 是
+C12 第83行重开 game_index=2 tick=0；第100行（第1733步）result=lose reason=squad_down 三人全倒 P 在 [3,15]（位置 [3.0, 15.0]）活着；正门哨开火 9 发；第101行 lose.png 快照 result=lose；lose.png 绿底 0% 红底 88% 绿条 0% 红条 100% 白字 2095 像素 是

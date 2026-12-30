@@ -1,0 +1,13 @@
+# 第二步启动自检：headless 起一次引擎，载入规则层，打一遍开局和一步之后的样子。
+# 命令（在交付包根目录）：timeout 30 godot --headless --path reference --script "$PWD/env/smoke.gd"
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+引擎版本：4.8-stable (official)
+地图：18 行 × 28 列
+开局：第 1 局，第 0 步，剩余 36000 步，结果 playing
+队员：lead[5.0, 5.0], medic[3.0, 5.0], engineer[8.0, 5.0]
+被困者：[3.0, 15.0]，所在 trap_room，状态 locked
+敌人：8 名，状态 巡逻
+门：[{ "cell": [12, 7], "kind": "normal", "state": "closed" }, { "cell": [7, 15], "kind": "locked", "state": "locked" }]
+走一步：true
+第 1 步后结果 playing，八名敌人 8 名
